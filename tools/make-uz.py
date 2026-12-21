@@ -3,7 +3,7 @@
 import re, sys
 src = open('index.html', encoding='utf-8').read()
 s = src
-BASE = 'https://abbos77.github.io/marketing/'
+BASE = 'https://marketer-abbos.vercel.app/'
 
 def R(a, b, count=None):
     global s

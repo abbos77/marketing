@@ -1,0 +1,10 @@
+# Служебные файлы — не публиковать на Vercel
+CLAUDE.md
+COPY.ru.md
+COPY.ru.v2.md
+IMAGE_PROMPTS.md
+tools
+assets/img/src
+elements*
+_config.yml
+.git

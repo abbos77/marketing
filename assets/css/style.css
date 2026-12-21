@@ -1165,6 +1165,63 @@ html[lang="uz"] .tk-title     { font-size: calc((min(100vw, var(--max)) - 2 * va
   html[lang="uz"] .contact__word { font-size: 218px; }
 }
 
+/* ==========================================================
+   v2 (21.12): тексты без разблокировки — аудит, Pixel, цены
+   ========================================================== */
+/* длинный заголовок первого экрана */
+.hero__title--long { white-space: normal; font-size: clamp(32px, 9.6vw, 52px); line-height: 1.02; }
+@media (min-width: 1100px) { .hero__title--long { font-size: 58px; } }
+
+/* теги с ценой на карточках услуг */
+.tag--price-l { background: var(--white); color: var(--ink); }
+.tag--line-l { border: 1.5px solid rgba(255,255,255,.6); color: var(--white); }
+.obj-coin { width: 104px; top: -30px; right: 18px; transform: translateZ(70px) rotate(10deg); animation: obj-float 7.5s ease-in-out infinite -1s; }
+@media (min-width: 768px) { .obj-coin { width: 140px; top: -44px; right: 34px; } }
+
+/* «С чем сталкивался в поддержке» */
+.geo__list--seen li { padding: 9px 14px 9px 10px; gap: 8px; }
+.geo__list--seen .ic { width: 18px; height: 18px; color: var(--accent-hi); }
+
+/* «Первые клиенты» */
+.first { padding-block: 72px 24px; }
+.first__card {
+  position: relative; overflow: hidden; display: grid; gap: 32px;
+  padding: 26px; border-radius: 32px; background: var(--white);
+  box-shadow: 0 40px 80px -50px rgba(17,17,17,.45);
+}
+.first__card::after { content: ""; position: absolute; left: -15%; bottom: -55%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,106,42,.16), rgba(255,106,42,0)); pointer-events: none; }
+.first__copy { position: relative; z-index: 1; }
+.first__title { margin-top: 12px; font-size: clamp(28px, 7vw, 52px); line-height: 1.06; }
+.first__text { margin-top: 16px; color: var(--muted-l); max-width: 52ch; }
+.first__btn { margin-top: 24px; }
+.slots { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.slots li {
+  display: grid; align-content: space-between; aspect-ratio: 3 / 4; padding: 14px;
+  border-radius: 18px; border: 2px dashed #D6CEC6; background: #FAF8F6;
+  transition: border-color .3s, background-color .3s, translate .4s var(--ease-back);
+}
+.slots li:nth-child(2) { translate: 0 14px; }
+.first__card:hover .slots li { border-color: var(--accent-hi); background: #FFF4EF; }
+.slots b { font: 700 14px/1 var(--f-display); color: #B5ABA2; }
+.slots i { justify-self: end; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--white); border: 1.5px solid #E4DED8; }
+.slots svg { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+@media (min-width: 1000px) {
+  .first { padding-block: 100px 30px; }
+  .first__card { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 56px; padding: 56px; border-radius: 40px; }
+}
+
+/* «Сколько?» — ценники-строки с ценами */
+.ptags--list .ptag__price { font: 700 18px/1.2 var(--f-display); letter-spacing: -.01em; color: var(--ink); }
+.ptags--list .ptag__price small { display: block; margin-top: 4px; font: 500 14px/1 var(--f-body); color: var(--muted-l); letter-spacing: 0; }
+.ptags--list .ptag__price mark { background: var(--accent); color: var(--white); padding: 2px 8px; border-radius: 8px; }
+.ptags--list .ptag--main .ptag__price { color: var(--white); }
+@media (min-width: 900px) {
+  .ptags--list .ptag { grid-column: span 2; min-height: 132px; align-content: center; }
+  .ptags--list .ptag:nth-child(4) { grid-column: span 2; }
+  .ptags--list .ptag--w3 { grid-column: span 3; }
+  .ptags--list .ptag__price { font-size: 21px; }
+}
+
 /* ---------- появление при прокрутке ---------- */
 .js [data-reveal] { opacity: 0; translate: 0 40px; transition: opacity .8s var(--ease), translate .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .js [data-reveal].is-in { opacity: 1; translate: 0 0; }
